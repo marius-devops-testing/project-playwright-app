@@ -6,8 +6,6 @@ export class InventoryPage {
     private readonly shoppingCartLink: Locator;
     private readonly inventoryItem: Locator;
 
-
-
     constructor(page: Page) {
         this.page = page;
         this.pageTitle = page.locator('[data-test="title"]');

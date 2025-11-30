@@ -15,6 +15,7 @@
         "inventory": "Products"
     },
     "errorMessage": {
-        "locked": "Epic sadface: Sorry, this user has been locked out."
+        "locked": "Epic sadface: Sorry, this user has been locked out.",
+        "protectedPage": "Epic sadface: You can only access '/inventory.html' when you are logged in."
     }
 }

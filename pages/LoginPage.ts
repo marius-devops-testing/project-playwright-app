@@ -21,9 +21,6 @@ export class LoginPage {
     }
 
     /* Methodes */
-    async gotoLoginPage(uri: string) {
-        await this.page.goto(uri);
-    }
 
     async login(username: string, password: string) {
         await this.inputUsername.fill(username);
@@ -41,5 +38,13 @@ export class LoginPage {
         await expect(this.errorMessage).toHaveText(message);
         await expect(this.errorButton).toBeVisible();
         await expect(this.errorBackgroundColor).toHaveCSS('background-color', 'rgb(226, 35, 26)');
+    }
+
+    async VerifyUserLogout(uri: string) {
+        await expect(this.page).toHaveURL(uri);
+        await expect(this.inputUsername).toBeEmpty();
+        await expect(this.inputPassword).toBeEmpty();
+        await expect(this.loginButton).toBeVisible();
+        await expect(this.loginButton).toBeEnabled();
     }
 }
