@@ -1,0 +1,20 @@
+{
+    "user": {
+        "username": "standard_user",
+        "password": "secret_sauce"
+    },
+    "lockedUser": {
+        "username": "locked_out_user",
+        "password": "secret_sauce"
+    },
+    "uri": {
+        "loginUri": "/",
+        "inventoryUri": "inventory.html"
+    },
+    "pageTitle": {
+        "inventory": "Products"
+    },
+    "errorMessage": {
+        "locked": "Epic sadface: Sorry, this user has been locked out."
+    }
+}
