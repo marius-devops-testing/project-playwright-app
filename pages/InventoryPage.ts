@@ -5,12 +5,14 @@ export class InventoryPage {
     private readonly pageTitle: Locator;
     private readonly shoppingCartLink: Locator;
     private readonly inventoryItem: Locator;
+    private readonly productSortSelect: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.pageTitle = page.locator('[data-test="title"]');
         this.shoppingCartLink = page.locator('[data-test="shopping-cart-link"]');
         this.inventoryItem = page.locator('[data-test="inventory-item-name"]');
+        this.productSortSelect = page.locator('[data-test="product-sort-container"]');
     }
 
     async verifyInventoryPageDisplay(pageTitle: string) {
@@ -18,6 +20,17 @@ export class InventoryPage {
         await expect(this.pageTitle).toHaveText(pageTitle);
         await expect(this.inventoryItem).toHaveCount(6);
         await expect(this.shoppingCartLink).toBeVisible();
+    }
+
+    async selectFilterOption(filterOption: string) {
+        await expect(this.productSortSelect).toBeVisible();
+        await this.productSortSelect.selectOption({ label: filterOption });
+    }
+
+    async getProductNameList(): Promise<String[]> {
+        await expect(this.inventoryItem.first()).toBeVisible(); 
+        const productNameList = await this.inventoryItem.allInnerTexts();
+        return productNameList;
     }
 
 }

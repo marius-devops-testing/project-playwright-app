@@ -17,5 +17,11 @@
     "errorMessage": {
         "locked": "Epic sadface: Sorry, this user has been locked out.",
         "protectedPage": "Epic sadface: You can only access '/inventory.html' when you are logged in."
+    },
+    "filterOption": {
+        "lohi": "Price (low to high)",
+        "hilo": "Price (high to low)",
+        "az": "Name (A to Z)",
+        "za": "Name (Z to A)"
     }
 }
