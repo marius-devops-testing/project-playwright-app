@@ -16,10 +16,14 @@ export class Common {
         await this.page.goto(uri);
     }
 
-    async LogoutToApp() {
+    async logoutToApp() {
         await expect(this.burgerMenu).toBeVisible();
         await this.burgerMenu.click();
         await expect(this.logoutSidebarLink).toBeVisible();
         await this.logoutSidebarLink.click();
+    }
+
+    async listsShouldNotBeEqual(list1: string[], list2: string[]) {
+        expect(list2).not.toEqual(list1);
     }
 }

@@ -54,7 +54,7 @@ test.describe('Authentification et Gestion de Compte', {
         }
     }, async ({ page }) => {
         await loginPage.login(user.username, user.password);
-        await commonPage.LogoutToApp();
+        await commonPage.logoutToApp();
         await commonPage.newPage(uri.inventoryUri);
         await loginPage.VerifyUserLoginErrorMessage(uri.loginUri, errorMessage.protectedPage);
     });

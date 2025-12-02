@@ -6,6 +6,7 @@ export class InventoryPage {
     private readonly shoppingCartLink: Locator;
     private readonly inventoryItem: Locator;
     private readonly productSortSelect: Locator;
+    private readonly productPrice: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +14,7 @@ export class InventoryPage {
         this.shoppingCartLink = page.locator('[data-test="shopping-cart-link"]');
         this.inventoryItem = page.locator('[data-test="inventory-item-name"]');
         this.productSortSelect = page.locator('[data-test="product-sort-container"]');
+        this.productPrice = page.locator('[data-test="inventory-item-price"]');
     }
 
     async verifyInventoryPageDisplay(pageTitle: string) {
@@ -27,10 +29,19 @@ export class InventoryPage {
         await this.productSortSelect.selectOption({ label: filterOption });
     }
 
-    async getProductNameList(): Promise<String[]> {
+    async getProductNameList(): Promise<string[]> {
         await expect(this.inventoryItem.first()).toBeVisible(); 
         const productNameList = await this.inventoryItem.allInnerTexts();
         return productNameList;
+    }
+
+    async PriceShouldBeSortLowToHigh() {
+        const productList = await this.productPrice.allInnerTexts();
+        console.log(productList);
+        const prices = productList.map(price => parseFloat(price.replace('$', '')));
+        const expectedSortedPrices = [...prices].sort((a, b) => a - b);
+        console.log(expectedSortedPrices);
+        expect(prices).toEqual(expectedSortedPrices);
     }
 
 }

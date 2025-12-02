@@ -27,10 +27,13 @@ test.describe("Catalogue et Navigation (Inventory)", {
             description: "Vérifier le bon fonctionnement du filtre de tri par prix"
         }
     }, async ({ page }) => {
+        const oldProductList = await inventoryPage.getProductNameList();
+        console.log(oldProductList);
         await inventoryPage.selectFilterOption(filterOption.lohi);
-        const productList = await inventoryPage.getProductNameList()
-        console.log(productList);
-        await page.waitForTimeout(5000);
+        const newProductList = await inventoryPage.getProductNameList();
+        console.log(newProductList);
+        await commonPage.listsShouldNotBeEqual(oldProductList, newProductList);
+        await inventoryPage.PriceShouldBeSortLowToHigh()
     });
 
     test("Consultation de la fiche détail d'un produit", {
